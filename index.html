@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PACE · Pre-Anaesthetic Clinic Essentials — v4.36 draft</title>
+<title>PACE · Pre-Anaesthetic Clinic Essentials — v4.39 draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -240,6 +240,18 @@
   .ctw-opt { display:block; width:100%; text-align:left; background: var(--bg3); border:1px solid var(--border2); border-radius: var(--radius); padding:10px 13px; font-size:13px; color:var(--text); cursor:pointer; margin-bottom:7px; font-family:inherit; line-height:1.35; }
   .ctw-opt:hover { border-color: var(--accent); }
   .ctw-opt .ctw-sub { display:block; font-size:11px; color:var(--text3); margin-top:3px; }
+  .ctw-cond { border-top:1px solid var(--border); padding:7px 0; font-size:13px; }
+  .ctw-cond b { color:var(--text); font-weight:600; }
+  .ctw-cond ul { margin:3px 0 0; padding-left:18px; list-style:disc; }
+  .ctw-cond ul.two { columns:2; column-gap:24px; }
+  .defer-list { margin:6px 0; padding-left:18px; list-style:disc; columns:2; column-gap:28px; }
+  .defer-list li { break-inside:avoid; padding:2px 0; }
+  @media (max-width:700px) { .defer-list { columns:1; } }
+  .anz-row { display:grid; grid-template-columns:20px minmax(0,190px) minmax(0,1fr); gap:10px; padding:8px 0; border-top:1px solid var(--border); font-size:13px; line-height:1.45; }
+  .anz-row b { font-weight:600; }
+  .anz-row span { color:var(--text2); }
+  .anz-link { cursor:pointer; color:var(--accent) !important; text-decoration:underline; }
+  @media (max-width:600px) { .ctw-cond ul.two { columns:1; } .anz-row { grid-template-columns:20px minmax(0,1fr); } .anz-row > :nth-child(3) { grid-column:2; } }
   .ctw-restart { background:transparent; border:1px solid var(--border2); border-radius: var(--radius); padding:6px 12px; font-size:12px; color:var(--text3); cursor:pointer; font-family:inherit; }
   .ctw-step { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
   .ctw-qt { font-size:14px; font-weight:600; margin-bottom:4px; }
@@ -257,8 +269,6 @@
   .calc-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); }
   .calc-row:last-of-type { border-bottom: none; }
   .calc-row label { font-size: 13px; color: var(--text); flex: 1; cursor: pointer; }
-  .anz-grid .calc-row { border-bottom: 1px solid var(--border); }
-  @media (max-width: 700px) { .anz-grid { grid-template-columns: 1fr !important; } }
   .calc-row label .pts { color: var(--text3); font-size: 11px; font-family: var(--mono); margin-left: 4px; }
   .calc-row input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; margin-top: 1px; flex-shrink: 0; }
   .calc-seg { display: flex; gap: 4px; margin-top: 4px; }
@@ -394,7 +404,7 @@
   <div class="logo">
     <div class="logo-title">PACE</div>
     <div class="logo-sub">Pre-Anaesthetic Clinic Essentials<br>Lyell McEwin Hospital · NALHN</div>
-    <span class="logo-badge">SA HEALTH</span> <span class="logo-badge" style="background:rgba(230,162,60,0.22);color:#e6a23c">V4.36 DRAFT</span>
+    <span class="logo-badge">SA HEALTH</span> <span class="logo-badge" style="background:rgba(230,162,60,0.22);color:#e6a23c">V4.39 DRAFT</span>
   </div>
   <nav id="nav">
     <div class="nav-group">
@@ -452,7 +462,7 @@
   <div class="rail-foot">
     <div class="rail-foot-txt">
       ANZCA PG07 2024 · ADS-ANZCA 2022 · ACC/AHA 2024 · ANZCA/ADS GLP-1 2025 · CHEST 2022 · ESAIC 2025 · ASRA 5th ed 2025 · CPOC/BSH anaemia 2024–25
-      <br><br><span style="color:#ec6a5e">⚠ Reference only — verify against local NALHN policy. Discuss complex cases with a senior anaesthetist.</span><br><br><span style="color:#8db8f7">v4.36 DRAFT · 18 Dec 2026<br>Runs entirely in your browser — nothing entered is stored or transmitted.</span>
+      <br><br><span style="color:#ec6a5e">⚠ Reference only — verify against local NALHN policy. Discuss complex cases with a senior anaesthetist.</span><br><br><span style="color:#8db8f7">v4.39 DRAFT · 29 Dec 2026<br>Runs entirely in your browser — nothing entered is stored or transmitted.</span>
     </div>
   </div>
 </aside>
@@ -497,7 +507,19 @@
 
     <!-- RED-FLAG STRIP -->
     <div class="alert alert-red" style="margin-bottom:14px">
-      <strong>⚠️ Consider deferring elective surgery if:</strong> acute coronary syndrome or recent MI · decompensated heart failure · symptomatic severe aortic stenosis or severe mitral stenosis · significant uncontrolled arrhythmia · <strong>any coronary stent in the last 30 days — never stop antiplatelets without cardiology</strong> · systolic BP ≥180 or diastolic ≥120 · HbA1c &gt;8% (local guidance) · SGLT2 inhibitor not withheld before major surgery (check ketones) · active asthma or COPD exacerbation, or chest infection. → Discuss with a senior anaesthetist.
+      <strong>⚠️ Consider deferring elective surgery if:</strong>
+      <ul class="defer-list">
+        <li>Acute coronary syndrome or recent MI</li>
+        <li>Decompensated heart failure</li>
+        <li>Symptomatic severe aortic stenosis or severe mitral stenosis</li>
+        <li>Significant uncontrolled arrhythmia</li>
+        <li><strong>Any coronary stent in the last 30 days — never stop antiplatelets without cardiology</strong></li>
+        <li>Systolic BP ≥180 or diastolic ≥120</li>
+        <li>HbA1c &gt;8% (local guidance)</li>
+        <li>SGLT2 inhibitor not withheld before major surgery (check ketones)</li>
+        <li>Active asthma or COPD exacerbation, or chest infection</li>
+      </ul>
+      → Discuss with a senior anaesthetist.
     </div>
 
     <div class="section-header">Start with the patient in front of you</div>
@@ -767,7 +789,7 @@
   <div id="page-cardiac" class="page">
     <div class="page-title">Cardiac disease — perioperative management</div>
     <div class="page-sub">ACC/AHA 2024 Perioperative Cardiovascular Management for Noncardiac Surgery — Circulation 2024;150:e351–e442 · NALHN OWI02488 (mechanical valves)</div>
-    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26</div>
+    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26 · updated 24.12.26, to be re-confirmed</div>
     <div class="tag-strip"><span class="source-badge">ACC/AHA 2024</span><span class="source-badge">NALHN OWI02488</span></div>
     <div class="section-header">Stepwise assessment — interactive</div>
     <div class="alert alert-teal" style="margin-bottom:12px"><strong>Follows ACC/AHA 2024 Figure 1 and Table 2.</strong> Answer each question for the patient in front of you. Nothing is stored or transmitted. Endpoint colours follow the guideline's class of recommendation: <span class="pill pill-green">proceed</span> <span class="pill pill-amber">more information needed</span> <span class="pill pill-red">delay</span></div>
@@ -857,7 +879,7 @@
           <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)">Aortic stenosis <span class="acc-arrow">▾</span></div><div class="acc-body"><ul class="blist"><li><strong>Order an echo</strong> before listing when moderate or severe AS is suspected (murmur, old report, known valve) and the surgery is <strong>elevated-risk</strong> (Class 1)</li><li><strong>Severe AS</strong> = valve area &lt;1.0 cm² · mean gradient ≥40 mmHg · V<sub>max</sub> ≥4.0 m/s</li><li>Severe symptomatic AS — delay; refer for TAVI/AVR</li><li>Asymptomatic <strong>moderate or severe</strong> AS with normal LV systolic function and an echo <strong>within the past year</strong> — reasonable to proceed with elective <strong>low-risk</strong> surgery (2a). This does not extend to elevated-risk surgery.</li><li>Goals: sinus rhythm, adequate preload, avoid tachycardia &amp; vasodilation</li><li>Caution with neuraxial unless haemodynamics tightly managed</li></ul></div></div>
           <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)">Mitral &amp; aortic regurgitation <span class="acc-arrow">▾</span></div><div class="acc-body"><ul class="blist"><li><strong>Echo before elective surgery</strong> when moderate or severe regurgitation is suspected (Class 1)</li><li>Meets criteria for valve intervention → consider intervention <strong>before elective elevated-risk surgery</strong> (Class 1)</li><li><strong>MR:</strong> asymptomatic, normal LV function and PA systolic pressure &lt;50 mmHg → reasonable to proceed (2a)</li><li><strong>AR:</strong> asymptomatic with LVEF &gt;55% → reasonable to proceed (2a)</li><li>Goals: avoid bradycardia and high SVR; afterload reduction <span style="font-size:11px;color:var(--text3)">(practice point)</span></li></ul></div></div>
           <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)">Mitral stenosis <span class="acc-arrow">▾</span></div><div class="acc-body"><ul class="blist"><li><strong>Severe MS → evaluate for mitral valve intervention before elective surgery</strong> (Class 1)</li><li>If intervention is not possible: invasive haemodynamic monitoring is reasonable (2a); rate control (beta-blocker, CCB, ivabradine, digoxin) may be considered to prolong diastolic filling (2b)</li><li>Flag for cardiology review and consultant-level anaesthetic planning</li></ul></div></div>
-          <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)">Mechanical prosthetic valves <span class="acc-arrow">▾</span></div><div class="acc-body"><ul class="blist"><li>Warfarin interruption and bridging follow <strong>NALHN OWI02488</strong>: bridge for a mechanical <strong>mitral</strong> valve with a stroke risk factor, tilting-disc / caged-ball valves, &gt;2 mechanical valves, or an aortic valve with other risk factors; a bileaflet aortic valve with no AF or other risk factors is not bridged — <span style="cursor:pointer;color:var(--accent);text-decoration:underline" data-jump="anticoag">Anticoagulation walkthrough</span></li><li>Minimal-bleed procedures: warfarin can continue</li><li>DOACs are not used with mechanical valves</li><li>Haematology / cardiology co-management; plan ≥7 days before surgery</li></ul></div></div>
+          <div class="acc-item"><div class="acc-header" onclick="toggleAcc(this)">Mechanical prosthetic valves <span class="acc-arrow">▾</span></div><div class="acc-body"><ul class="blist"><li>Warfarin interruption and bridging follow <strong>NALHN OWI02488</strong>: bridge for a mechanical <strong>mitral</strong> valve with a stroke risk factor, tilting-disc / caged-ball valves, &gt;2 mechanical valves or a non-bileaflet aortic valve; a bileaflet aortic valve with a stroke risk factor is decided with haematology / cardiology; with no AF or other risk factors it is not bridged — <span style="cursor:pointer;color:var(--accent);text-decoration:underline" data-jump="anticoag">Anticoagulation walkthrough</span></li><li>Minimal-bleed procedures: warfarin can continue</li><li>DOACs are not used with mechanical valves</li><li>Haematology / cardiology co-management; plan ≥7 days before surgery</li></ul></div></div>
         </div>
         <div class="card" style="margin-top:14px">
           <div class="card-title">Cardiac implantable devices (CIED)</div>
@@ -930,7 +952,7 @@
   <div id="page-diabetes" class="page">
     <div class="page-title">Diabetes — perioperative management</div>
     <div class="page-sub">NALHN OWI01210 (effective 06/2026) · ADS-ANZCA 2022 · ADS/ANZCA GLP-1 2025 (flowchart reproduced in OWI01210)</div>
-    <div class="verified-stamp">✓ Verified by Dr David Papendorf – 17.12.26</div>
+    <div class="verified-stamp">✓ Verified by Dr David Papendorf – 17.12.26 · updated 24.12.26, to be re-confirmed</div>
     <div class="tag-strip"><span class="source-badge">NALHN OWI01210 06/2026</span><span class="source-badge">ADS-ANZCA 2022</span><span class="source-badge">GLP-1 2025 (via OWI01210)</span></div>
 
     <div class="alert alert-red"><strong>Never omit insulin — in type 1 or type 2 diabetes.</strong> Only <strong>long-acting (basal) or maintenance insulin</strong> continues unchanged — usual dose, usual time, including the morning of surgery. Mealtime (short-acting) and pre-mixed doses are held or reduced — follow the pathway below. Target peri-op BGL <strong>6–10 mmol/L</strong>; hypoglycaemia (&lt;4) is the main risk to avoid.</div>
@@ -975,11 +997,10 @@
           <div class="card-title">HbA1c thresholds</div>
           <div class="table-wrap"><table><thead><tr><th>HbA1c</th><th>mmol/mol</th><th>Action</th></tr></thead><tbody>
             <tr><td>&lt;7%</td><td>&lt;53</td><td><span class="pill pill-green">Optimal</span></td></tr>
-            <tr><td>7–8.5%</td><td>53–69</td><td><span class="pill pill-green">Acceptable</span></td></tr>
-            <tr><td>8.5–9%</td><td>69–75</td><td><span class="pill pill-amber">Optimise elective</span></td></tr>
-            <tr><td>&gt;9%</td><td>&gt;75</td><td><span class="pill pill-red">Consider deferring</span> — GP/endocrine optimisation</td></tr>
+            <tr><td>7–8%</td><td>53–64</td><td><span class="pill pill-green">Acceptable</span></td></tr>
+            <tr><td>&gt;8%</td><td>&gt;64</td><td><span class="pill pill-amber">Consider deferring</span> — optimise with the GP / diabetes team</td></tr>
           </tbody></table></div>
-          <div class="sublabel" style="margin-top:8px">Bands from ADS-ANZCA 2022 — there is no local threshold.</div>
+          <div class="sublabel" style="margin-top:8px">8% is local guidance (NALHN endocrinology), pending consultant-group minuting. Stricter than ADS-ANZCA 2022 (9%).</div>
         </div>
         <div class="alert alert-blue" style="margin-top:14px;margin-bottom:0"><strong>Insulin pump (CSII) — no local rule; ADS-ANZCA 2022 §6.5.</strong> Decide at PAC whether the pump can run peri-operatively; co-manage with the Diabetes &amp; Endocrine Service.<ul class="blist" style="margin-top:8px;margin-bottom:0"><li><strong>Continue the basal rate throughout surgery</strong> — unless the patient will be nil by mouth post-op, when an IV insulin–glucose infusion is recommended instead. "It is critical that insulin pump therapy is not suspended without alternative delivery of insulin."</li><li><strong>Line and set change 24 h before surgery</strong>, site moved away from the operative field (check with the surgeon); <strong>Teflon cannula only</strong>, no metal</li><li>Patient brings a <strong>printed record of pump settings</strong>, a recent glucose download and CGM reports</li><li><strong>Temporary basal 80%</strong> if control is tight: recent hypoglycaemia, HbA1c &lt;48 mmol/mol (6.5%), or fasting BGL &lt;5 in recent weeks</li><li><strong>Auto-mode pumps:</strong> diabetes physician to set the peri-operative target</li></ul></div>
       </div>
@@ -1128,6 +1149,7 @@
   <div id="page-obesity" class="page">
     <div class="page-title">Obesity &amp; obstructive sleep apnoea</div>
     <div class="page-sub">NALHN SSI00270 (OSA monitoring — written for Modbury; LMH practice added) · SASM 2016 · AAGBI/SOBA 2015 · CPOC OSA pathway</div>
+    <div class="verified-stamp">✓ Verified by Dr Klaudia Bruckmann – 24.12.26</div>
     <div class="tag-strip"><span class="source-badge">SASM 2016</span><span class="source-badge">AAGBI / SOBA 2015</span><span class="source-badge">NALHN SSI00270</span></div>
 
     <div class="card" style="margin-bottom:16px">
@@ -1246,19 +1268,16 @@
 
     <div class="card" style="margin-bottom:16px">
       <div class="card-title">The nine questions — ANZCA airway framework</div>
-      <div style="font-size:13px;color:var(--text2);margin-bottom:8px">Answer all nine, not just "can I intubate?" — the answers build the whole airway strategy, including the rescue plans. Tick as you go.</div>
-      <div class="anz-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 16px">
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>1 Previous difficulty?</strong> — old charts, alert letters, Sunrise alert</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>2 Surgery and the airway</strong> — shared airway, neck/thyroid/maxfax, position, duration</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>3 Mask ventilation</strong> — Langeron score below</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>4 Supraglottic airway</strong> — mouth opening, obstruction at/below the glottis, distorted anatomy, stiff neck or lungs</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>5 Intubation</strong> — bedside tests and El-Ganzouri below</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>6 Front-of-neck</strong> — can you find the cricothyroid membrane?</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>7 Aspiration risk</strong> — reflux, gastroparesis, GLP-1 agonist, bowel obstruction, pregnancy — see the <span style="cursor:pointer;color:var(--accent);text-decoration:underline" data-jump="fasting">Fasting</span> page</label></div>
-        <div class="calc-row"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>8 Cardiorespiratory physiology</strong> — hypoxaemia, poor reserve, shunt, late pregnancy: shorter safe apnoea time</label></div>
-        <div class="calc-row" style="grid-column:1/-1"><input type="checkbox" class="anz-chk" onchange="calcAnzQ()"><label><strong>9 Extubation</strong> — difficult intubation, airway surgery, oedema, OSA: plan the extubation as carefully as the intubation</label></div>
-      </div>
-      <div class="calc-result" id="anz-result" style="margin-top:8px"><div style="font-size:12.5px;color:var(--text2)">0 / 9 considered</div></div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px">Answer all nine, not just "can I intubate?" — the answers build the whole airway strategy, including the rescue plans.</div>
+      <div class="anz-row"><span>1</span><b>Previous difficulty</b><span>Old charts, alert letters, Sunrise alert</span></div>
+      <div class="anz-row"><span>2</span><b>Surgery and the airway</b><span>Shared airway, neck/thyroid/maxfax, position, duration</span></div>
+      <div class="anz-row"><span>3</span><b>Mask ventilation</b><span><span class="anz-link" onclick="document.getElementById('aw-langeron').scrollIntoView({behavior:'smooth',block:'center'})">Langeron score</span></span></div>
+      <div class="anz-row"><span>4</span><b>Supraglottic airway</b><span>Mouth opening, obstruction at/below the glottis, distorted anatomy, stiff neck or lungs</span></div>
+      <div class="anz-row"><span>5</span><b>Intubation</b><span><span class="anz-link" onclick="document.getElementById('aw-bedside').scrollIntoView({behavior:'smooth',block:'center'})">Bedside tests</span> and <span class="anz-link" onclick="document.getElementById('aw-egri').scrollIntoView({behavior:'smooth',block:'center'})">El-Ganzouri</span></span></div>
+      <div class="anz-row"><span>6</span><b>Front-of-neck</b><span>Can you find the cricothyroid membrane?</span></div>
+      <div class="anz-row"><span>7</span><b>Aspiration risk</b><span>Reflux, gastroparesis, GLP-1 agonist, bowel obstruction, pregnancy — see the <span class="anz-link" data-jump="fasting">Fasting</span> page</span></div>
+      <div class="anz-row"><span>8</span><b>Cardiorespiratory physiology</b><span>Hypoxaemia, poor reserve, shunt, late pregnancy: shorter safe apnoea time</span></div>
+      <div class="anz-row"><span>9</span><b>Extubation</b><span>Difficult intubation, airway surgery, oedema, OSA: plan the extubation as carefully as the intubation</span></div>
     </div>
 
     <div class="card" style="margin-bottom:16px">
@@ -1274,7 +1293,7 @@
     <div class="grid-2">
       <div>
         <div class="card">
-          <div class="card-title">Bedside predictors — what to record</div>
+          <div class="card-title" id="aw-bedside">Bedside predictors — what to record</div>
           <div class="table-wrap"><table><thead><tr><th>Test</th><th>Difficult if</th><th>Note</th></tr></thead><tbody>
             <tr><td><strong>Upper lip bite test</strong></td><td>Class 3</td><td>Most accurate single test (sensitivity 0.67)</td></tr>
             <tr><td><strong>Inter-incisor gap</strong></td><td>&lt;3 cm</td><td>Reduced mouth opening → think awake</td></tr>
@@ -1287,7 +1306,7 @@
           <div class="sublabel" style="margin-top:6px"><strong>ANZCA's ten components to document:</strong> previous anaesthetic problems · reflux · OSA · BMI · mouth opening / inter-incisor gap · Mallampati · teeth · upper lip bite / jaw protrusion · thyromental distance · neck movement</div>
         </div>
         <div class="calc-box" style="margin-top:14px">
-          <div style="font-size:13px;font-weight:600;margin-bottom:6px">El-Ganzouri Risk Index — difficult laryngoscopy</div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px" id="aw-egri">El-Ganzouri Risk Index — difficult laryngoscopy</div>
           <div class="egri-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12.5px">
             <label>Mouth opening<select id="egri-mo" class="egri-sel"><option value="0">≥4 cm (0)</option><option value="1">&lt;4 cm (1)</option></select></label>
             <label>Thyromental distance<select id="egri-tmd" class="egri-sel"><option value="0">&gt;6.5 cm (0)</option><option value="1">6–6.5 cm (1)</option><option value="2">&lt;6 cm (2)</option></select></label>
@@ -1306,7 +1325,7 @@
           <div class="card-title">Mask ventilation, supraglottic airway &amp; front-of-neck</div>
           <ul class="blist">
             <li><strong>Difficult mask:</strong> previous difficulty · OSA · radiotherapy · high BMI · large neck · Mallampati 3/4 · male</li>
-            <li><strong>Langeron score</strong> — tick what applies; 2 or more predicts difficult mask ventilation
+            <li id="aw-langeron"><strong>Langeron score</strong> — tick what applies; 2 or more predicts difficult mask ventilation
               <div style="margin-top:6px">
                 <div class="calc-row"><input type="checkbox" class="lang-chk" onchange="calcLangeron()"><label>Age &gt;55</label></div>
                 <div class="calc-row"><input type="checkbox" class="lang-chk" onchange="calcLangeron()"><label>BMI &gt;26</label></div>
@@ -1424,7 +1443,7 @@
   <div id="page-meds" class="page">
     <div class="page-title">Perioperative medications — hold / continue</div>
     <div class="page-sub">CALHN-GDE06093 Pre-Operative Medication Management (v1.0, approved 27 Apr 2023; review due Apr 2026) · anticoagulant, antiplatelet and diabetes cards follow NALHN OWI02488, OWI01210, OWI04030 and OWI05728</div>
-    <div class="verified-stamp">✓ Verified by Dr Kirstie Morandell – 15.12.26</div>
+    <div class="verified-stamp">✓ Verified by Dr Kirstie Morandell – 15.12.26 · updated 29.12.26, to be re-confirmed</div>
     <div class="card no-print" style="border-color:var(--accent);border-width:2px;margin-bottom:14px">
       <div class="card-title">Check a medication list</div>
       <div style="font-size:12.5px;color:var(--text2);line-height:1.65;margin-bottom:10px">Type or paste the patient's list into the box, one medicine per line. Doses, frequencies and brand names are all handled. Every line you paste is reported back &mdash; anything not recognised is listed separately so nothing goes missing. Then set the surgery date to print a patient sheet.</div>
@@ -1482,7 +1501,7 @@
       <div class="drug-card" data-kw="calcium channel blocker amlodipine diltiazem felodipine nifedipine verapamil lercanidipine nimodipine"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Calcium channel blockers</div><div class="drug-class">Amlodipine, diltiazem, felodipine, lercanidipine, nifedipine, nimodipine, verapamil</div><div class="drug-action">Continue. Diltiazem may inhibit alfentanil metabolism (↑ concentration, respiratory depression risk).</div></div></div>
       <div class="drug-card" data-kw="diuretic frusemide furosemide bumetanide spironolactone eplerenone amiloride triamterene thiazide hydrochlorothiazide indapamide chlortalidone loop"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Diuretics</div><div class="drug-class">Loop: bumetanide, ethacrynic acid, furosemide · Potassium-sparing: amiloride, eplerenone, spironolactone, triamterene · Thiazide/-like: chlortalidone, hydrochlorothiazide, indapamide</div><div class="drug-action">Continue — including in diuretic-dependent heart failure. Reduced renal perfusion post-op may cause AKI / hyperkalaemia; check electrolytes.</div></div></div>
       <div class="drug-card" data-kw="endothelin antagonist bosentan ambrisentan macitentan pulmonary hypertension"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Endothelin antagonists</div><div class="drug-class">Ambrisentan, bosentan, macitentan</div><div class="drug-action">Continue.</div></div></div>
-      <div class="drug-card" data-kw="nitrate gtn glyceryl trinitrate isosorbide mononitrate dinitrate"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Nitrates</div><div class="drug-class">Glyceryl trinitrate patches, isosorbide dinitrate, isosorbide mononitrate</div><div class="drug-action">Continue.</div></div></div>
+      <div class="drug-card" data-kw="nitrate gtn glyceryl trinitrate isosorbide mononitrate dinitrate ismn isdn"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Nitrates</div><div class="drug-class">Glyceryl trinitrate patches, isosorbide dinitrate, isosorbide mononitrate</div><div class="drug-action">Continue.</div></div></div>
       <div class="drug-card" data-kw="antianginal ivabradine nicorandil perhexiline"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Other anti-anginal drugs</div><div class="drug-class">Ivabradine, nicorandil, perhexiline</div><div class="drug-action">Continue. Consider checking perhexiline level.</div></div></div>
       <div class="drug-card" data-kw="clonidine moxonidine hydralazine minoxidil central antihypertensive rebound"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Other anti-hypertensives</div><div class="drug-class">Clonidine, hydralazine, minoxidil, moxonidine</div><div class="drug-action">Continue — do not stop clonidine/moxonidine abruptly (rebound hypertension). Hydralazine: additive hypotension with other agents, may cause tachycardia.</div></div></div>
       <div class="drug-card" data-kw="riociguat pulmonary hypertension"><div><span class="pill pill-green" style="margin-top:3px">CONTINUE</span></div><div class="drug-info"><div class="drug-name">Other pulmonary hypertension drugs</div><div class="drug-class">Riociguat</div><div class="drug-action">Continue.</div></div></div>
@@ -1602,7 +1621,7 @@
       <div class="drug-card" data-kw="abiraterone degarelix fulvestrant hormonal antineoplastic"><div><span class="pill pill-blue" style="margin-top:3px">CHECK SPECIALTY</span></div><div class="drug-info"><div class="drug-name">Other hormonal antineoplastics</div><div class="drug-class">Abiraterone, degarelix, fulvestrant</div><div class="drug-action">Check with relevant specialty.</div></div></div>
       <div class="drug-card" data-kw="anagrelide sonidegib tretinoin vismodegib"><div><span class="pill pill-blue" style="margin-top:3px">CHECK SPECIALTY</span></div><div class="drug-info"><div class="drug-name">Other non-cytotoxic antineoplastics</div><div class="drug-class">Anagrelide, sonidegib, tretinoin, vismodegib</div><div class="drug-action">Check with relevant specialty.</div></div></div>
       <div class="section-header med-group collapsed" data-group onclick="toggleMedGroup(this)"><span class="mg-arrow">▸</span>Herbal, natural &amp; complementary medicines<span class="mg-count"></span></div>
-      <div class="drug-card" data-kw="herbal natural complementary supplement fish oil omega krill glucosamine chondroitin turmeric curcumin echinacea ginkgo ginseng garlic st johns wort hypericum valerian kava evening primrose coq10 ubiquinol cranberry saw palmetto magnesium zinc multivitamin probiotic"><div><span class="pill pill-amber" style="margin-top:3px">HOLD 2 WEEKS</span></div><div class="drug-info"><div class="drug-name">Herbal / natural / complementary medicines</div><div class="drug-class">Fish oil, krill oil, glucosamine, turmeric, echinacea, ginkgo, ginseng, garlic, St John's wort, valerian, kava, evening primrose, CoQ10, multivitamins and similar products</div><div class="drug-action">Withhold 2 weeks before elective surgery — safety and efficacy in the peri-operative setting have not been systematically assessed (CALHN-GDE06093). Ask specifically; these are often unreported.</div></div></div>
+      <div class="drug-card" data-kw="herbal natural complementary supplement traditional chinese fish oil omega krill glucosamine chondroitin turmeric curcumin echinacea ginkgo ginseng garlic st johns wort hypericum valerian kava evening primrose coq10 ubiquinol cranberry saw palmetto magnesium zinc multivitamin probiotic"><div><span class="pill pill-amber" style="margin-top:3px">HOLD 2 WEEKS</span></div><div class="drug-info"><div class="drug-name">Herbal / natural / complementary medicines</div><div class="drug-class">Fish oil, krill oil, glucosamine, turmeric, echinacea, ginkgo, ginseng, garlic, St John's wort, valerian, kava, evening primrose, CoQ10, multivitamins and similar products</div><div class="drug-action">Withhold 2 weeks before elective surgery — safety and efficacy in the peri-operative setting have not been systematically assessed (CALHN-GDE06093). Ask specifically; these are often unreported.</div></div></div>
         </div>
   </div>
 
@@ -1620,7 +1639,7 @@
   <div id="page-anticoag" class="page">
     <div class="page-title">Anticoagulation &amp; antiplatelets — perioperative management</div>
     <div class="page-sub">NALHN OWI02488 Perioperative Management of Antithrombotic Therapy (rev 2023, effective 04/2024) · NALHN OWI04248 NOF fracture (06/2024) · ASRA 5th ed 2025 for regional intervals</div>
-    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26</div>
+    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26 · updated 29.12.26, to be re-confirmed</div>
     <div class="tag-strip"><span class="source-badge">NALHN OWI02488</span><span class="source-badge">NALHN OWI04248</span><span class="source-badge">ASRA 2025</span></div>
 
     <div class="alert alert-teal"><strong>Plan early.</strong> Every elective or semi-urgent patient on an antithrombotic should be seen <strong>≥7 days before surgery</strong> — decide interruption and bridging, give <strong>written instructions</strong> and, for warfarin, an <strong>INR monitoring schedule</strong> at the PAC visit.<br>Bridging warfarin with Clexane? <span style="cursor:pointer;color:var(--accent);text-decoration:underline;font-weight:600" data-jump="medtiming" onclick="setTimeout(()=>{const c=document.querySelector('#med-timing-checks [data-key=enox_bridge]');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'));}},60)">🖨 Print a dated Clexane bridging sheet</span> (Medication timing calculator, add the surgery date).</div>
@@ -1640,20 +1659,21 @@
       <div>
         <div class="card">
           <div class="card-title">Bleeding risk of the procedure — OWI02488 Table 2</div>
-          <div class="table-wrap"><table><thead><tr><th>Band</th><th>Examples</th></tr></thead><tbody>
-            <tr><td><span class="pill pill-green">Minimal</span><br><span style="font-size:11px;color:var(--text3)">30-day major bleed ≈0%</span></td><td>Minor skin · 1–3 tooth extraction · endoscopy without biopsy · cataract · carpal tunnel · haemorrhoids · D&amp;C · pacemaker/ICD</td></tr>
-            <tr><td><span class="pill pill-amber">Low–moderate</span><br><span style="font-size:11px;color:var(--text3)">0–2%</span></td><td>Arthroscopy · hand/foot · femoral angiography · GI endoscopy or colonoscopy ± simple biopsy · abdominal hysterectomy · lap chole · hernia · haemorrhoidal surgery · bronchoscopy ± biopsy</td></tr>
-            <tr><td><span class="pill pill-red">High</span><br><span style="font-size:11px;color:var(--text3)">≥2%</span></td><td><strong>Neuraxial anaesthesia / epidural injection</strong> · major surgery with extensive tissue injury · cancer resection · major orthopaedics incl. shoulder replacement · reconstructive plastics · urological or GI surgery, TURP, nephrectomy, kidney biopsy · colonic polypectomy · liver/kidney/spleen · PEG, ERCP · intracranial/spinal · thoracic/cardiac</td></tr>
+          <div class="table-wrap"><table><thead><tr><th>Band</th><th>Examples</th><th>Which arm to follow</th></tr></thead><tbody>
+            <tr><td><span class="pill pill-green">Minimal</span><br><span style="font-size:11px;color:var(--text3)">30-day major bleed ≈0%</span></td><td>Minor skin · 1–3 tooth extraction · endoscopy without biopsy · cataract · carpal tunnel · haemorrhoids · D&amp;C · pacemaker/ICD</td><td><strong>DOAC:</strong> low-bleed<br><strong>Warfarin:</strong> minimal</td></tr>
+            <tr><td><span class="pill pill-amber">Low–moderate</span><br><span style="font-size:11px;color:var(--text3)">0–2%</span></td><td>Arthroscopy · hand/foot · femoral angiography · GI endoscopy or colonoscopy ± simple biopsy · abdominal hysterectomy · lap chole · hernia · haemorrhoidal surgery · bronchoscopy ± biopsy</td><td><strong>DOAC:</strong> low-bleed<br><strong>Warfarin:</strong> low to moderate</td></tr>
+            <tr><td><span class="pill pill-red">High</span><br><span style="font-size:11px;color:var(--text3)">≥2%</span></td><td><strong>Neuraxial anaesthesia / epidural injection</strong> · major surgery with extensive tissue injury · cancer resection · major orthopaedics incl. shoulder replacement · reconstructive plastics · urological or GI surgery, TURP, nephrectomy, kidney biopsy · colonic polypectomy · liver/kidney/spleen · PEG, ERCP · intracranial/spinal · thoracic/cardiac</td><td><strong>DOAC:</strong> high-bleed<br><strong>Warfarin:</strong> high</td></tr>
           </tbody></table></div>
+          <div class="sublabel" style="margin-top:8px"><strong>Scopes on a DOAC:</strong> gastroscopy or colonoscopy, with or without simple biopsy, follows the <strong>low-bleed</strong> arm. Planned polypectomy, ERCP or PEG = <strong>high</strong>. If polypectomy is likely, check with the endoscopist.</div>
         </div>
         <div class="card" style="margin-top:14px">
           <div class="card-title">Thrombotic risk — OWI02488 Tables 3 &amp; 4</div>
           <div class="table-wrap"><table><thead><tr><th>Risk</th><th>Who</th><th>Bridge?</th></tr></thead><tbody>
-            <tr><td><span class="pill pill-red">High</span></td><td>Mechanical <strong>mitral</strong> valve · caged-ball or tilting-disc valve · &gt;2 mechanical valves · non-bileaflet aortic valve, or any aortic valve with other stroke risk factors* · AF with CHA₂DS₂-VASc <strong>≥7</strong>, or stroke/TIA/cardiac thrombus in the last 3 months · VTE <strong>&lt;3 months</strong> · severe thrombophilia (protein C/S/antithrombin deficiency, antiphospholipid antibodies) · selected active cancer</td><td><strong>Yes</strong></td></tr>
-            <tr><td><span class="pill pill-amber">Moderate</span></td><td>AF with CHA₂DS₂-VASc <strong>5–6</strong> · aortic mechanical valve with a stroke risk factor* · VTE <strong>3–12 months</strong> · non-severe thrombophilia</td><td>Individualise — advisable for low-bleed surgery, usually not for high-bleed</td></tr>
+            <tr><td><span class="pill pill-red">High</span></td><td>Mechanical <strong>mitral</strong> valve · caged-ball or tilting-disc valve · &gt;2 mechanical valves · non-bileaflet aortic valve · any mechanical valve with a stroke/TIA in the last 3 months, or a previous peri-operative stroke · AF with CHA₂DS₂-VASc <strong>≥7</strong>, or stroke/TIA/cardiac thrombus in the last 3 months · VTE <strong>&lt;3 months</strong> · severe thrombophilia (protein C/S/antithrombin deficiency, antiphospholipid antibodies) · selected active cancer</td><td><strong>Yes</strong></td></tr>
+            <tr><td><span class="pill pill-amber">Moderate</span></td><td>AF with CHA₂DS₂-VASc <strong>5–6</strong> · <strong>bileaflet aortic</strong> valve with a stroke risk factor*† · VTE <strong>3–12 months</strong> · non-severe thrombophilia</td><td>Individualise — advisable for low-bleed surgery, usually not for high-bleed</td></tr>
             <tr><td><span class="pill pill-green">Low</span></td><td>AF with CHA₂DS₂-VASc <strong>1–4</strong> and no prior stroke · bileaflet aortic valve with no AF or other risk factors · VTE <strong>&gt;12 months</strong></td><td><strong>No</strong></td></tr>
           </tbody></table></div>
-          <div class="sublabel" style="margin-top:8px">*Stroke risk factors: AF, prior stroke/TIA, hypertension, diabetes, heart failure, age &gt;75.</div>
+          <div class="sublabel" style="margin-top:8px">*Stroke risk factors: AF, prior stroke/TIA, hypertension, diabetes, heart failure, age &gt;75.<br>†OWI02488 is not consistent here: Tables 1 and 3 put this valve at moderate risk, Table 4 lists it for bridging. Decide with haematology / cardiology.</div>
         </div>
       </div>
       <div>
@@ -1697,7 +1717,7 @@
     <details style="margin-top:10px">
       <summary style="cursor:pointer;font-size:13px;font-weight:600;padding:11px 15px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg)">DOAC hold and restart — OWI02488 Table 6</summary>
       <div class="card" style="margin-top:10px">
-        <div class="table-wrap"><table><thead><tr><th>Drug</th><th>Renal function</th><th>Low-bleed: last dose</th><th>High-bleed: last dose</th></tr></thead><tbody>
+        <div class="table-wrap"><table><thead><tr><th>Drug</th><th>Renal function</th><th>Low-bleed (minimal or low–moderate): last dose</th><th>High-bleed: last dose</th></tr></thead><tbody>
           <tr><td rowspan="2">Dabigatran</td><td>CrCl &gt;50</td><td>24 h</td><td>48–72 h</td></tr>
           <tr><td>CrCl 30–50</td><td>48–72 h</td><td>96 h</td></tr>
           <tr><td rowspan="2">Rivaroxaban</td><td>CrCl &gt;50</td><td>24 h</td><td>48–72 h</td></tr>
@@ -2248,7 +2268,7 @@
   <div id="page-medtiming" class="page">
     <div class="page-title">Medication timing calculator</div>
     <div class="page-sub">Enter surgery date — shows the LAST DOSE for each medication (with AM/PM), restart dates, and prints a patient instruction sheet · NALHN OWI02488 · OWI01210 · OWI04030 · OWI05728 · CALHN-GDE06093 · ASRA 2025</div>
-    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26</div>
+    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26 · updated 29.12.26, to be re-confirmed</div>
     <div class="alert alert-amber"><strong>Always verify</strong> against current local policy and individual patient factors. Clinical judgement takes precedence. Not for DAPT/stent patients — those require cardiology sign-off.</div>
     <div id="mt-ml-note" class="alert alert-blue no-print" style="display:none;margin-bottom:14px"></div>
     <div class="card" style="margin-bottom:14px">
@@ -2260,10 +2280,12 @@
         </div>
         <div>
           <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:6px">Bleed risk</div>
-          <div class="calc-seg" id="bleed-risk-seg" style="width:230px">
+          <div class="calc-seg" id="bleed-risk-seg" style="width:380px;max-width:100%">
             <div class="seg-btn on" data-v="low" onclick="pickBleedRisk(this)">Minimal / low–moderate</div>
-            <div class="seg-btn" data-v="high" onclick="pickBleedRisk(this)">High (incl. neuraxial)</div>
+            <div class="seg-btn" data-v="high" onclick="pickBleedRisk(this)">High</div>
+            <div class="seg-btn" data-v="block" onclick="pickBleedRisk(this)">Neuraxial / deep block</div>
           </div>
+          <div class="sublabel" style="margin:5px 0 0">Scope ± simple biopsy = minimal / low–moderate. Polypectomy, ERCP, PEG = high.</div>
         </div>
         <div>
           <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:6px">CrCl (all DOACs)</div>
@@ -2799,7 +2821,7 @@
 
   </div>
 <footer style="margin:28px 0 12px;padding:14px 4px 0;border-top:1px solid var(--border2);font-size:11.5px;color:var(--text3);line-height:1.7">
-  <strong>PACE: Pre-Anaesthetic Clinic Essentials — v4.36 (draft)</strong> · Last updated 18 December 2026 · Maintained by Dr James Hartley, Department of Anaesthesia &amp; Perioperative Medicine, LMH<br>
+  <strong>PACE: Pre-Anaesthetic Clinic Essentials — v4.39 (draft)</strong> · Last updated 29 December 2026 · Maintained by Dr James Hartley, Department of Anaesthesia &amp; Perioperative Medicine, LMH<br>
   Decision-support draft collating existing published guidance — source guidelines and their dates are cited on each page. Not a substitute for clinical judgement, local policy or the product information; verify doses independently before prescribing. Complex or uncertain cases should be discussed with a senior anaesthetist. Developed with AI assistance; all clinical content requires consultant verification against primary sources. <strong>Not yet endorsed by NALHN — pending departmental sign-off.</strong>
 </footer>
 </main>
@@ -2927,7 +2949,10 @@ var CTW_NODES = {
   unstable: {
     step: 'Step 2 · Acute cardiac conditions',
     q: 'Is an acute or unstable cardiac condition present?',
-    sub: 'Acute coronary syndrome or unstable angina · decompensated heart failure · significant arrhythmia (high-grade AV block, Mobitz II/III, symptomatic VT, uncontrolled SVT, new rapid AF, symptomatic bradycardia) · severe symptomatic valve disease (symptomatic severe AS; severe MS with NYHA III–IV).',
+    sub: '<div class="ctw-cond"><b>Acute coronary syndrome or unstable angina</b></div>'
+      + '<div class="ctw-cond"><b>Decompensated heart failure</b></div>'
+      + '<div class="ctw-cond"><b>Significant arrhythmia</b><ul class="two"><li>High-grade AV block</li><li>Mobitz II/III</li><li>Symptomatic VT</li><li>Uncontrolled SVT</li><li>New rapid AF</li><li>Symptomatic bradycardia</li></ul></div>'
+      + '<div class="ctw-cond"><b>Severe symptomatic valve disease</b><ul><li>Symptomatic severe aortic stenosis</li><li>Severe mitral stenosis with NYHA III–IV</li></ul></div>',
     opts: [
       { l: 'Yes — one or more present', go: 'end_unstable' },
       { l: 'No', go: 'stent' }
@@ -3265,8 +3290,8 @@ var ATW_NODES = {
     sub: 'OWI02488 Table 2 — examples in the card below.',
     opts: [
       { l: 'Minimal', s: 'Minor skin, cataract, simple dental extraction, endoscopy without biopsy', go: 'end_w_min' },
-      { l: 'Low to moderate', s: 'Arthroscopy, hernia, lap chole, endoscopy with biopsy, hysterectomy', go: 'w_thromb_lm' },
-      { l: 'High', s: 'Major, cancer, orthopaedic, urological/GI, intracranial — and any neuraxial block', go: 'w_thromb_h' }
+      { l: 'Low to moderate', s: 'Colonoscopy, gastroscopy with biopsy, arthroscopy, hernia, lap chole, hysterectomy', go: 'w_thromb_lm' },
+      { l: 'High', s: 'Polypectomy, ERCP, PEG, major, cancer, orthopaedic, urological/GI, intracranial — and any neuraxial block', go: 'w_thromb_h' }
     ]
   },
   w_thromb_lm: {
@@ -3275,8 +3300,8 @@ var ATW_NODES = {
     sub: 'OWI02488 Tables 3 and 4 — who is in each band is in the card below.',
     opts: [
       { l: 'Low', s: 'AF CHA₂DS₂-VASc 1–4 with no prior stroke · bileaflet aortic valve without AF · VTE >12 months', go: 'end_w_low' },
-      { l: 'Moderate', s: 'AF CHA₂DS₂-VASc 5–6 · aortic mechanical valve with a stroke risk factor · VTE 3–12 months · non-severe thrombophilia', go: 'end_w_mod_lm' },
-      { l: 'High', s: 'Mechanical mitral / tilting-disc valve · AF ≥7 or stroke <3 months · VTE <3 months · severe thrombophilia', go: 'end_w_high' }
+      { l: 'Moderate', s: 'AF CHA₂DS₂-VASc 5–6 · bileaflet aortic valve with a stroke risk factor · VTE 3–12 months · non-severe thrombophilia', go: 'end_w_mod_lm' },
+      { l: 'High', s: 'Mechanical mitral, tilting-disc or non-bileaflet aortic valve · any mechanical valve with stroke/TIA <3 months · AF ≥7 or stroke <3 months · VTE <3 months · severe thrombophilia', go: 'end_w_high' }
     ]
   },
   w_thromb_h: {
@@ -3285,8 +3310,8 @@ var ATW_NODES = {
     sub: 'OWI02488 Tables 3 and 4 — who is in each band is in the card below.',
     opts: [
       { l: 'Low', s: 'AF CHA₂DS₂-VASc 1–4 with no prior stroke · bileaflet aortic valve without AF · VTE >12 months', go: 'end_w_low' },
-      { l: 'Moderate', s: 'AF CHA₂DS₂-VASc 5–6 · aortic mechanical valve with a stroke risk factor · VTE 3–12 months · non-severe thrombophilia', go: 'end_w_mod_h' },
-      { l: 'High', s: 'Mechanical mitral / tilting-disc valve · AF ≥7 or stroke <3 months · VTE <3 months · severe thrombophilia', go: 'end_w_high' }
+      { l: 'Moderate', s: 'AF CHA₂DS₂-VASc 5–6 · bileaflet aortic valve with a stroke risk factor · VTE 3–12 months · non-severe thrombophilia', go: 'end_w_mod_h' },
+      { l: 'High', s: 'Mechanical mitral, tilting-disc or non-bileaflet aortic valve · any mechanical valve with stroke/TIA <3 months · AF ≥7 or stroke <3 months · VTE <3 months · severe thrombophilia', go: 'end_w_high' }
     ]
   },
   d_drug: {
@@ -3313,8 +3338,8 @@ var ATW_NODES = {
     q: 'How much bleeding risk does the surgery carry?',
     sub: 'OWI02488 Table 2 — examples in the card below.',
     opts: [
-      { l: 'Low', s: 'Minimal or low–moderate band', go: 'end_doac' },
-      { l: 'High', s: 'High band — and any neuraxial or deep plexus block', go: 'end_doac' }
+      { l: 'Minimal or low–moderate', s: 'Scopes ± simple biopsy, cataract, dental, hernia, lap chole, arthroscopy, hysterectomy', go: 'end_doac' },
+      { l: 'High', s: 'Polypectomy, ERCP, PEG, major, cancer, orthopaedic, urological/GI, intracranial — and any neuraxial or deep plexus block', go: 'end_doac' }
     ]
   },
   a_stent: {
@@ -3382,10 +3407,10 @@ var ATW_ENDS = {
     b: atwL([ATW_W_STOP, ATW_W_INR, '<strong>No bridging</strong>', ATW_W_RESUME, 'INR &gt;1.3 by day 2–3, &gt;2 by day 4–8']) },
   end_w_mod_lm: { tone: 'amber', t: 'Warfarin · moderate thrombotic risk · low–moderate bleed — bridging is advisable',
     b: atwL([ATW_W_STOP, ATW_W_INR, '<strong>Bridging anticoagulation is advisable</strong> (OWI02488 Table 3) — individualise; if bridging, use the Table 5 schedule: enoxaparin 1 mg/kg BD from day −3, last dose the morning of day −1', ATW_W_RESUME, 'Resume enoxaparin ≥24 h post-op; continue until INR ≥2.0 for 48 h'])
-      + atwNote('Table 4 puts CHA₂DS₂-VASc 5–6 in the "no bridging" column with the comment "individualise if moderate risk" — the decision sits with the treating team. Discuss with haematology if unsure.') },
+      + atwNote('Table 4 puts CHA₂DS₂-VASc 5–6 in the "no bridging" column with the comment "individualise if moderate risk" — the decision sits with the treating team. Discuss with haematology if unsure. Bileaflet aortic valve with a stroke risk factor: Tables 1 and 3 say moderate risk, Table 4 lists it for bridging — decide with haematology / cardiology.') },
   end_w_mod_h: { tone: 'amber', t: 'Warfarin · moderate thrombotic risk · high-bleed surgery — interrupt, bridge only if deemed necessary',
     b: atwL([ATW_W_STOP, ATW_W_INR, '<strong>Usually no bridging</strong> — resume warfarin 12–24 h post-op', 'If bridging is deemed necessary (e.g. prior stroke, cardiac thrombus), manage as high risk: Table 5 schedule, last enoxaparin dose the morning of day −1', ATW_W_RESUME])
-      + atwNote('Neuraxial block: INR &lt;1.5 before needle; catheter out at INR &lt;1.5 (ASRA 2025).') },
+      + atwNote('Bileaflet aortic valve with a stroke risk factor: Tables 1 and 3 say moderate risk, Table 4 lists it for bridging — decide with haematology / cardiology.') + atwNote('Neuraxial block: INR &lt;1.5 before needle; catheter out at INR &lt;1.5 (ASRA 2025).') },
   end_w_high: { tone: 'red', t: 'Warfarin · high thrombotic risk — interrupt and bridge',
     b: atwL([
       '<strong>Haematology / cardiology co-management</strong> — refer from clinic',
@@ -3488,7 +3513,7 @@ function atwDoacEnd(trail) {
   ];
   if (hiBleed) list.push('<strong>Neuraxial or deep plexus block: ' + nx + '</strong> from the last dose (ASRA 2025) — catheter out ≥24 h before the first post-op dose');
   var tone = hiBleed ? 'amber' : 'green';
-  return { tone: tone, t: drug + ' · ' + (band === 'hi' ? 'CrCl >50' : 'CrCl 30–50') + ' · ' + (hiBleed ? 'high' : 'low') + '-bleed surgery', b: atwL(list)
+  return { tone: tone, t: drug + ' · ' + (band === 'hi' ? 'CrCl >50' : 'CrCl 30–50') + ' · ' + (hiBleed ? 'high-bleed' : 'minimal or low–moderate bleed') + ' surgery', b: atwL(list)
     + atwNote('Give the patient the stop date and time in writing. PAUSE / CHEST 2022 would use ' + (hiBleed ? '2 days' : '1 day') + (drug === 'Dabigatran' && band === 'mod' ? (hiBleed ? ' (4 days at CrCl 30–49)' : ' (2 days at CrCl 30–49)') : '') + ' — local policy is followed here.') };
 }
 
@@ -4177,6 +4202,8 @@ const TRADE_NAMES = {
   "transiderm-nitro":{g:"glyceryl trinitrate (patch)",c:"Nitrate"},
   "imdur":{g:"isosorbide mononitrate",c:"Nitrate"},
   "duride":{g:"isosorbide mononitrate",c:"Nitrate"},
+  "monodur":{g:"isosorbide mononitrate",c:"Nitrate"},
+  "isobide":{g:"isosorbide mononitrate",c:"Nitrate"},
   "isordil":{g:"isosorbide dinitrate",c:"Nitrate"},
   "coralan":{g:"ivabradine",c:"Anti-anginal (If channel inhibitor)"},
   "ikorel":{g:"nicorandil",c:"Anti-anginal (potassium channel activator)"},
@@ -5007,6 +5034,7 @@ function enoxDose() {
   return { ok:true, wt, mg, how, daily, warn, freq: daily ? 'once a day (morning)' : 'twice a day (morning and evening)', freqShort: daily ? 'daily' : 'BD' };
 }
 function calcMedTiming() {
+  window.medPlanByKey = {};
   const _bt = document.querySelector('#med-timing-checks [data-key=enox_bridge]');
   if (document.getElementById('enox-panel')) document.getElementById('enox-panel').style.display = (_bt && _bt.checked) ? 'block' : 'none';
   const ed = enoxDose();
@@ -5022,7 +5050,8 @@ function calcMedTiming() {
   const fmtLong = d => d.toLocaleDateString('en-AU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   const addDays = (d, n) => { const r = new Date(d); r.setDate(r.getDate()+n); return r; };
   const wkend = d => (d.getDay() === 0 || d.getDay() === 6) ? ' <span style="color:var(--amber);font-weight:700">⚠ weekend</span>' : '';
-  const hi = bleedRisk === 'high';
+  const block = bleedRisk === 'block';                       // neuraxial / deep plexus block: ASRA 2025 interval, not Table 6
+  const hi = bleedRisk === 'high' || block;                  // OWI02488 Table 2 classes neuraxial as high bleed risk
   const low30 = crclGroup === '30to49';
   /* lastDose = offset (days before surgery) of the LAST dose taken; time = explicit AM/PM wording */
   const configs = {
@@ -5032,11 +5061,11 @@ function calcMedTiming() {
     enox_bridge: { label:'Clexane bridge', lastDose:-1, start:-3, time:(ed.daily ? 'AM' : 'AM — omit the evening dose'), dateLabel:'Last injection',
       note:'First injection ' + fmt(addDays(surgDate,-3)) + ' · ' + (ed.ok ? ed.mg + ' mg ' + ed.freqShort : 'enoxaparin 1 mg/kg ' + (ed.daily ? 'daily' : 'BD') + ' — enter weight for the dose') + ' (OWI02488 Table 5). Last dose the morning before surgery (24 h pre-op)' + (ed.daily ? '; CrCl &lt;30 — consult haematology.' : '; no evening dose.') + ' INR day −1, day +3, then daily until ≥2.0; stop Clexane 48 h after INR ≥2.0 (daily repeat = local practice). Bridge only at high thrombotic risk (Tables 3–4); moderate risk: individualise. Neuraxial: ≥24 h after last treatment dose (ASRA 2025).', col:'var(--red)',
       patient:'CLEXANE (enoxaparin) INJECTIONS: start on {start}. Inject <strong>' + (ed.ok ? ed.mg + ' mg ' + ed.freq + '</strong> — ' + ed.how : '______ mg ' + ed.freq + '</strong>') + '. Your LAST injection is the MORNING (AM) of {d}' + (ed.daily ? '' : ' — do NOT inject that evening') + '. No injection on the day of your operation. After the operation the hospital will tell you when to restart (not before 24 hours afterwards). Keep injecting until your INR blood test has been 2 or more for 2 days (see the blood test dates below). Clexane supplied by: ____________________.' },
-    apixaban:    { label:'Apixaban / Rivaroxaban', lastDose:low30?(hi?-4:-3):(hi?-3:-2), time:'PM (evening dose)',
-      note:(low30?(hi?'CrCl 30–50 + high-bleed: last dose 72 h before (omit 3 full days).':'CrCl 30–50: last dose 48 h before (omit 2 full days).'):(hi?'High-bleed surgery: last dose 48–72 h before (omit 2 full days).':'Minimal / low–moderate bleed risk: last dose 24 h before (omit 1 full day).'))+' OWI02488 Table 6. Neuraxial or deep block planned: 72 h off (ASRA 2025).', col:'var(--red)',
+    apixaban:    { label:'Apixaban / Rivaroxaban', lastDose:block?-4:(low30?(hi?-4:-3):(hi?-3:-2)), time:'PM (evening dose)',
+      note:block?'Neuraxial or deep block: at least 72 h off — omit 3 full days (ASRA 2025, treatment dose).':(low30?(hi?'CrCl 30–50 + high-bleed: last dose 72 h before (omit 3 full days).':'CrCl 30–50: last dose 48 h before (omit 2 full days).'):(hi?'High-bleed surgery: last dose 48–72 h before (omit 2 full days).':'Minimal / low–moderate bleed risk: last dose 24 h before (omit 1 full day).'))+' OWI02488 Table 6. If a neuraxial or deep block is planned, choose that option above: 72 h off (ASRA 2025).', col:'var(--red)',
       patient:'APIXABAN / RIVAROXABAN: take your LAST dose in the EVENING (PM) of {d}, then stop until told to restart.' },
-    dabigatran:  { label:'Dabigatran', lastDose:low30?(hi?-5:-3):(hi?-3:-2), time:'PM (evening dose)',
-      note:(low30?(hi?'CrCl 30–50 + high-bleed: last dose 96 h before (omit 4 full days).':'CrCl 30–50: last dose 48–72 h before (omit 2 full days).'):(hi?'CrCl >50 + high-bleed: last dose 48–72 h before (omit 2 full days).':'CrCl >50: last dose 24 h before (omit 1 full day).'))+' OWI02488 Table 6. Contraindicated at CrCl <30. Neuraxial: 72 h (CrCl ≥50) / 120 h (30–49) — ASRA 2025.', col:'var(--red)',
+    dabigatran:  { label:'Dabigatran', lastDose:block?(low30?-6:-4):(low30?(hi?-5:-3):(hi?-3:-2)), time:'PM (evening dose)',
+      note:block?((low30?'Neuraxial or deep block, CrCl 30–50: at least 120 h off — omit 5 full days (ASRA 2025, treatment dose). More than 96 h off: seek specialist advice if thrombotic risk is high (OWI02488).':'Neuraxial or deep block, CrCl >50: at least 72 h off — omit 3 full days (ASRA 2025, treatment dose).')+' Contraindicated at CrCl <30.'):(low30?(hi?'CrCl 30–50 + high-bleed: last dose 96 h before (omit 4 full days).':'CrCl 30–50: last dose 48–72 h before (omit 2 full days).'):(hi?'CrCl >50 + high-bleed: last dose 48–72 h before (omit 2 full days).':'CrCl >50: last dose 24 h before (omit 1 full day).'))+' OWI02488 Table 6. Contraindicated at CrCl <30. If a neuraxial or deep block is planned, choose that option above: 72 h (CrCl >50) or 120 h (CrCl 30–50) off (ASRA 2025).', col:'var(--red)',
       patient:'DABIGATRAN: take your LAST dose in the EVENING (PM) of {d}, then stop until told to restart.' },
     aspirin_hold:{ label:'Aspirin (holding)', lastDose:-8, time:'AM (morning dose)',
       note:'≤7 days off, resume ≤24 h (OWI02488). Only for low CV risk / primary prevention or closed-space surgery — moderate/high CV risk CONTINUES aspirin.', col:'var(--amber)',
@@ -5080,6 +5109,7 @@ function calcMedTiming() {
     const lbl = cfg.dateLabel || 'Last dose';
     const timeTxt = cfg.time ? ' <span style="font-size:11px;font-weight:700">' + cfg.time + '</span>' : '';
     planLines.push(cfg.label + ' — ' + (cfg.start !== undefined ? 'first injection ' + fmt(addDays(surgDate, cfg.start)) + ', ' : '') + lbl.toLowerCase() + ' ' + fmt(d) + (cfg.time ? ' ' + cfg.time : ''));
+    window.medPlanByKey[k] = planLines[planLines.length - 1].slice(cfg.label.length + 3);
     return '<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)"><div style="flex:1;font-size:13px;font-weight:600">' + cfg.label + '</div><div style="text-align:right;max-width:62%"><div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em">' + lbl + '</div><div style="font-size:13px;font-weight:700;color:' + cfg.col + '">' + fmt(d) + timeTxt + wkend(d) + '</div><div style="font-size:11px;color:var(--text3);margin-top:2px">' + cfg.note + '</div></div></div>';
   }).join('');
   out.innerHTML = '<div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px">Surgery: ' + fmt(surgDate) + '</div>' + rows;
@@ -5253,12 +5283,6 @@ function copyInfusionTemplate(el){
   const t=infusionTemplate();
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{ const o=el.textContent; el.textContent='copied ✓'; setTimeout(()=>el.textContent=o,1500); }).catch(()=>{ window.prompt('Copy the template:',t); });
 }
-function calcAnzQ(){
-  let s=0; document.querySelectorAll('#page-airway .anz-chk').forEach(c=>{ if(c.checked) s++; });
-  const r=document.getElementById('anz-result'); if(!r) return;
-  if(s===9) r.innerHTML='<div style="font-weight:600;color:var(--green)">9 / 9 considered — now document the answers and the plan</div>';
-  else r.innerHTML='<div style="font-size:12.5px;color:var(--text2)">'+s+' / 9 considered</div>';
-}
 function calcLangeron(){
   let s=0; document.querySelectorAll('#page-airway .lang-chk').forEach(c=>{ if(c.checked) s++; });
   const r=document.getElementById('lang-result'); if(!r) return;
@@ -5327,7 +5351,7 @@ function bindJumps(){ document.querySelectorAll('[data-jump]').forEach(el => { i
    by this file itself.
    >>> CHECK THIS ADDRESS IS CORRECT BEFORE RELEASE <<< */
 const REPORT_EMAIL   = 'james.hartley@sa.gov.au';
-const REPORT_VERSION = 'v4.36 draft';
+const REPORT_VERSION = 'v4.39 draft';
 
 (function () {
   const fab     = document.getElementById('report-fab');
@@ -5404,12 +5428,19 @@ const ML_NOISE = new Set(('od bd tds qid qds nocte mane prn daily once twice thr
  + 'topical topically inh inhaled neb nebulised patch patches tab tabs tablet tablets cap caps capsule capsules mr sr '
  + 'cr xr xl er ec spray sprays cream ointment gel drops drop inhaler puffs puff units unit iu mg mcg ug gram grams ml '
  + 'mls microgram micrograms milligram milligrams and with dose doses stat week month take takes taking continue review '
- + 'nil none the a as needed required per each every other night-time').split(' '));
+ + 'medicinal medicine medicines medication medications nil none the a as needed required per each every other night-time '
+ + 'weeks months fortnight mon tue tues wed thu thur thurs fri sat sun monday tuesday wednesday thursday friday saturday sunday '
+ + 'mondays tuesdays wednesdays thursdays fridays saturdays sundays not taken today only for').split(' '));
+/* Abbreviations, expanded only when they are the first word on the line. */
+const ML_ABBR = { ismn: 'isosorbide mononitrate', isdn: 'isosorbide dinitrate', mtx: 'methotrexate' };
+/* Medicines not taken every day (weekly, fortnightly, named days) */
+const ML_SETDAYS = /\b(mon|tues?|wed|thu|thurs?|fri|sat|sun)\b|\b(mon|tues|wednes|thurs|fri|satur|sun)days?\b|\b(weekly|fortnightly|monthly|alternate)\b|\bevery (other|second|third|\d+) ?(day|week|month)s?\b|\b(a|per|each|every|\/) ?(week|fortnight|month)\b/i;
 
 /* Strip dose / frequency / route noise, leaving probable drug words. */
 function mlCleanLine(line) {
   const raw = line.toLowerCase().replace(/[^a-z0-9+/.\-\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const keep = raw.split(' ').filter(t => {
+  const named = raw.replace(/(\S) for .*$/, '$1');            // "apixaban 5mg bd for AF": drop the indication
+  let keep = named.split(' ').filter(t => {
     if (!t) return false;
     if (ML_NOISE.has(t)) return false;
     if (/^[\d.,/]+$/.test(t)) return false;                 // bare numbers, 5/1.25
@@ -5418,23 +5449,35 @@ function mlCleanLine(line) {
     if (/\d/.test(t) && t.length <= 6) return false;        // 12.5mg-ish leftovers
     return t.length >= 3;
   });
+  if (ML_ABBR[keep[0]]) keep = ML_ABBR[keep[0]].split(' ').concat(keep.slice(1));
   return { raw: raw, cand: keep.join(' '), words: keep };
 }
 
 /* Resolve one cleaned line to drug cards. Returns [{card, term, via}] */
+/* Cannabis products have no rule in this tool: never let them match the herbal card. */
+const ML_CANNABIS = /cannabi|marijuana|\bcbd\b|\bthc\b|sativex|nabiximols|epidyolex|dronabinol|nabilone/i;
 function mlResolve(cleaned) {
+  if (ML_CANNABIS.test(cleaned.raw)) return [];
   if (!cleaned.cand) return [];
   const tryQuery = q => {
     const hits = (typeof brandToGenerics === 'function') ? brandToGenerics(q) : [];
     const strong = hits.filter(h => h.score >= 4);           // exact or prefix brand/generic
     return strong.length ? strong[0] : null;
   };
-  let generic = null, via = '', fuzzy = false;
+  let generic = null, via = '';
+  const byLen = cleaned.words.slice().sort((a, b) => b.length - a.length);
   const whole = tryQuery(cleaned.cand);
   if (whole) { generic = whole.g; via = whole.brand; }
-  if (!generic) {
-    const byLen = cleaned.words.slice().sort((a, b) => b.length - a.length);
+  if (!generic) {                                            // a word that is exactly a brand name
     for (const w of byLen) {
+      if (TRADE_NAMES[w]) { generic = TRADE_NAMES[w].g; via = w; break; }
+    }
+  }
+  /* A generic name on the line beats a partial brand match: "apixaban ... for AF" once
+     matched FORxiga, "methotrexate ... Mon" MONopril. Partial brands need 5+ letters. */
+  if (!generic && !mlFindCards(cleaned.cand).length) {
+    for (const w of byLen) {
+      if (w.length < 5 || mlFindCards(w).length) continue;
       const h = tryQuery(w);
       if (h) { generic = h.g; via = h.brand; break; }
     }
@@ -5454,6 +5497,7 @@ function mlResolve(cleaned) {
   for (const t of terms) push(mlFindCards(t), t, via);
   if (!out.length && !generic) {
     for (const w of cleaned.words.slice().sort((a, b) => b.length - a.length)) {
+      if (TRADE_SALT.test(w)) continue;
       const c = mlFindCards(w);
       if (c.length) { push(c, w, ''); break; }
     }
@@ -5524,6 +5568,8 @@ function checkMedList() {
     const hits = mlResolve(cleaned);
     if (!hits.length) { unknown.push(line); perLine.push({ line: line, hits: [] }); return; }
     const lr = { line: line, hits: [] }; perLine.push(lr);
+    const setDays = ML_SETDAYS.test(line) && !/warfarin|coumadin|marevan/i.test(line + ' ' + hits.map(h => h.term).join(' '));
+    lr.setDays = setDays;
     hits.forEach(h => {
       const pill = h.card.querySelector('.pill');
       const nm   = h.card.querySelector('.drug-name');
@@ -5538,6 +5584,7 @@ function checkMedList() {
         via: h.via,
         ambig: h.ambig,
         alts: h.alts || [],
+        setDays: setDays,
         fuzzy: !!h.fuzzy,
         fuzzyWord: h.fuzzyWord || ''
       };
@@ -5554,7 +5601,7 @@ function checkMedList() {
   if (unknown.length) {
     html += '<div class="alert alert-red" style="margin-bottom:12px"><strong>Not recognised — check these yourself (' + unknown.length + ')</strong>'
          +  '<ul class="blist" style="margin-top:6px">'
-         +  unknown.map(u => { let sg = []; for (const w of mlCleanLine(u).words) { if (w.length >= 5) { sg = fuzzySuggest(w); if (sg.length) break; } } return '<li>' + mlEsc(u) + (sg.length ? ' <span style="color:var(--text2)">— did you mean ' + fzLinks(sg) + '? Correct the line and check again.</span>' : '') + '</li>'; }).join('')
+         +  unknown.map(u => { if (ML_CANNABIS.test(u)) return '<li>' + mlEsc(u) + ' <span style="color:var(--text2)">— cannabis product: no rule in this tool. Ask what it is for and who prescribes it, and alert the anaesthetist.</span></li>'; let sg = []; for (const w of mlCleanLine(u).words) { if (w.length >= 5) { sg = fuzzySuggest(w); if (sg.length) break; } } return '<li>' + mlEsc(u) + (sg.length ? ' <span style="color:var(--text2)">— did you mean ' + fzLinks(sg) + '? Correct the line and check again.</span>' : '') + '</li>'; }).join('')
          +  '</ul><div style="margin-top:6px;font-size:12px">A medicine missing from this list has <strong>not</strong> been assessed. Look it up on this page or ask.</div></div>';
   }
   ML_GROUPS.forEach((g, i) => {
@@ -5570,6 +5617,7 @@ function checkMedList() {
            +  (r.via ? ' · matched via <em>' + mlEsc(r.via) + '</em>' : '') + '</div>'
            +  (r.fuzzy ? '<div style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:4px">⚠ Matched approximately to <em>' + mlEsc(r.fuzzyWord) + '</em> — confirm the spelling before acting.</div>' : '')
            +  (r.ambig ? '<div style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:4px">⚠ The indication decides — this name also matches ' + mlEsc(r.alts.join(', ')) + '. Check which applies.</div>' : '')
+           +  (r.setDays ? '<div style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:4px">Not taken every day. Ask which day the dose falls on, and check it against the surgery date.</div>' : '')
            +  '<div style="font-size:12.5px;color:var(--text2);line-height:1.6">' + r.action + '</div>'
            +  '</div></div></div>';
     });
@@ -5660,7 +5708,7 @@ function mlBuildSheet(perLine) {
   const prev = {};
   if (window.mlSheet) window.mlSheet.rows.forEach(r => { if (mlRowDone(r)) prev[r.line] = { choice: r.choice, days: r.days }; });
   const rows = perLine.map(lr => {
-    const r = { line: lr.line, names: [], pills: [], key: '', choice: '', days: 0, unknown: !lr.hits.length, hint: '' };
+    const r = { line: lr.line, names: [], pills: [], key: '', choice: '', days: 0, unknown: !lr.hits.length, setDays: !!lr.setDays, hint: '' };
     if (r.unknown) { r.choice = 'write'; r.hint = 'Not recognised — the app has not assessed this medicine.'; }
     else {
       lr.hits.forEach(h => { h.key = mlCalcKey(h.name, h.term, lr.line); });
@@ -5674,6 +5722,7 @@ function mlBuildSheet(perLine) {
       else p = { choice: '', days: presets.reduce((m, x) => Math.max(m, x.days || 0), 0) };
       r.choice = p.choice; r.days = p.days || 0;
       const hints = [];
+      if (r.setDays) hints.push('Not taken every day. Ask which day the dose falls on, and check it against the surgery date.');
       if (lr.hits.some(h => h.ambig)) hints.push('More than one card matches — the indication decides.');
       else if (lr.hits.some(h => h.fuzzy)) hints.push('Approximate match — confirm the spelling.');
       if (r.names.indexOf('Insulins') > -1) hints.push('Write the insulin plan by hand from the <span style="cursor:pointer;color:var(--accent);text-decoration:underline" onclick="go(\'diabetes\')">Diabetes</span> page.');
@@ -5697,6 +5746,7 @@ function mlPreview(r, surg) {
     return 'Sheet: last dose <strong>' + f(d) + '</strong> (' + r.days + ' full day' + (r.days === 1 ? '' : 's') + ' off).';
   }
   if (r.choice === 'timed') return 'Sheet: dated last dose + day-by-day chart, from the Med timing rules.';
+  if (r.choice === 'continue' && r.setDays) return 'Sheet: keep taking on usual days, including if one is the day of surgery.';
   if (r.choice === 'continue') return 'Sheet: keep taking, including on the day, with a sip of water.';
   if (r.choice === 'notday') return 'Sheet: take up to the day before; none on the day.';
   if (r.choice === 'lastmeal') return 'Sheet: last dose with the last meal before fasting; none while fasting.';
@@ -5714,13 +5764,13 @@ function mlRenderSheet() {
   const doac = S.rows.some(r => r.choice === 'timed' && /^(apixaban|dabigatran)$/.test(r.key));
   const open = S.rows.filter(r => !mlRowDone(r)).length;
   const lab = t => '<div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:6px">' + t + '</div>';
-  const seg = (id, cur, w, opts) => '<div class="calc-seg" style="width:' + w + 'px">' + opts.map(o => '<div class="seg-btn' + (o[0] === cur ? ' on' : '') + '" onclick="mlPickSeg(\'' + id + '\',\'' + o[0] + '\')">' + o[1] + '</div>').join('') + '</div>';
+  const seg = (id, cur, w, opts) => '<div class="calc-seg" style="width:' + w + 'px;max-width:100%">' + opts.map(o => '<div class="seg-btn' + (o[0] === cur ? ' on' : '') + '" onclick="mlPickSeg(\'' + id + '\',\'' + o[0] + '\')">' + o[1] + '</div>').join('') + '</div>';
   let h = '<div class="card" style="border-color:var(--border2);background:var(--bg2)">'
     + '<div class="card-title">Patient sheet</div>'
     + '<div style="font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:12px">Set the surgery date and check the instruction for each medicine. Rows outlined in amber need you to choose. The sheet shows each medicine as it was typed above.</div>'
     + '<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px">'
     + '<div>' + lab('Surgery date') + '<input type="date" id="ml-surg-date" value="' + dv + '" onchange="mlSetDate(this.value)" style="padding:8px 12px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--bg3);color:var(--text);font-family:inherit;font-size:13px"></div>';
-  if (doac) h += '<div>' + lab('Bleed risk (DOAC)') + seg('bleed-risk-seg', bleedRisk, 230, [['low','Minimal / low–moderate'],['high','High (incl. neuraxial)']]) + '</div>'
+  if (doac) h += '<div>' + lab('Bleed risk (DOAC)') + seg('bleed-risk-seg', bleedRisk, 380, [['low','Minimal / low–moderate'],['high','High'],['block','Neuraxial / deep block']]) + '<div class="sublabel" style="margin:5px 0 0">Scope ± simple biopsy = minimal / low–moderate. Polypectomy, ERCP, PEG = high.</div></div>'
     + '<div>' + lab('CrCl (DOAC)') + seg('crcl-seg', crclGroup, 200, [['50plus','&gt;50 mL/min'],['30to49','30–50']]) + '</div>';
   h += '</div>';
   S.rows.forEach((r, i) => {
@@ -5740,6 +5790,7 @@ function mlRenderSheet() {
   });
   h += '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">'
     + '<button onclick="mlPrintSheet()" style="font-size:12.5px;font-weight:600;padding:8px 18px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit">🖨 Print patient sheet</button>'
+    + '<button onclick="mlCopyAdvice()" style="font-size:12.5px;font-weight:600;padding:8px 14px;border:1px solid var(--border2);border-radius:6px;background:var(--bg3);color:var(--text);cursor:pointer;font-family:inherit">Copy advice for Sunrise</button>'
     + '<span id="ml-sheet-msg" style="font-size:12px;color:' + (open ? 'var(--amber)' : 'var(--text3)') + ';font-weight:' + (open ? '600' : '400') + '">' + (open ? open + ' medicine' + (open === 1 ? '' : 's') + ' still need' + (open === 1 ? 's' : '') + ' an instruction.' : 'Also on the <span style="cursor:pointer;color:var(--accent);text-decoration:underline" onclick="go(\'medtiming\')">Med timing</span> page — add a Clexane bridge or CPAP reminder there.') + '</span></div>'
     + '</div>';
   box.innerHTML = h;
@@ -5809,6 +5860,7 @@ function mlSheetHTML(surg, hasTimed) {
   const rows = S.rows.filter(r => r.choice in order).slice().sort((a, b) => (order[a.choice] - order[b.choice]) || (a.choice === 'stop' ? b.days - a.days : 0));
   if (!rows.length) return '';
   const say = r => {
+    if (r.choice === 'continue' && r.setDays) return 'Keep taking on your <strong>usual days</strong> — including if one is the day of your operation, with a small sip of water if it is a tablet.';
     if (r.choice === 'continue') return 'Keep taking as usual — <strong>including on the day of your operation</strong>, with a small sip of water.';
     if (r.choice === 'notday') return 'Take as usual up to and including the day before. <strong>Do NOT take it on the day of your operation.</strong> Restart when you are eating and drinking normally, unless told otherwise.';
     if (r.choice === 'lastmeal') return 'Take your last dose with your <strong>last meal before you start fasting</strong>. <strong>Do NOT take it while you are fasting.</strong> Restart when you are eating normally, unless told otherwise.';
@@ -5822,6 +5874,52 @@ function mlSheetHTML(surg, hasTimed) {
     + '<th style="text-align:left;padding:4px 6px;border:1px solid #999;background:#000;color:#fff">What to do</th></tr></thead><tbody>'
     + rows.map(r => '<tr><td style="padding:4px 6px;border:1px solid #999;font-weight:600;vertical-align:top">' + mlEsc(r.line) + '</td><td style="padding:4px 6px;border:1px solid #999;line-height:1.45;background:' + bg[r.choice] + '">' + say(r) + '</td></tr>').join('')
     + '</tbody></table>';
+}
+
+/* Kirstie, 29 Dec 2026: medication list + advice as plain text for the Sunrise assessment,
+   so it is not typed twice. Clipboard only: nothing is stored or sent. */
+function mlAdviceText() {
+  const S = window.mlSheet, dv = document.getElementById('surg-date').value;
+  const surg = dv ? new Date(dv + 'T08:00:00') : null;
+  const f = d => d.toLocaleDateString('en-AU', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+  const plan = window.medPlanByKey || {};
+  const bleed = { low:'minimal / low–moderate', high:'high', block:'neuraxial / deep block' }[bleedRisk];
+  const say = r => {
+    if (r.choice === 'write' || r.choice === 'omit') return (r.unknown ? 'not recognised by PACE' : 'no instruction from PACE') + ' — ADD ADVICE';
+    if (!mlRowDone(r)) return 'NOT DECIDED' + (r.pills.length ? ' (' + r.names.map((n, j) => n + ': ' + r.pills[j].t.toLowerCase()).join('; ') + ')' : '');
+    if (r.names.indexOf('GLP-1 analogues') > -1 && /^(continue|timed)$/.test(r.choice)) { return 'continue; clear-fluid diet from 8 am the day before (12:30 pm if afternoon list), then GLP-1 fasting plan'; }
+    if (r.choice === 'continue') return r.setDays ? 'continue on usual days, including if one is the day of surgery' : 'continue, including day of surgery';
+    if (r.choice === 'notday') return 'take up to the day before; omit on day of surgery';
+    if (r.choice === 'lastmeal') return 'last dose with last meal before fasting; omit while fasting';
+    if (r.choice === 'stop') { const t = r.days + ' full day' + (r.days === 1 ? '' : 's') + ' off'; if (!surg) return t + ' before surgery'; const d = new Date(surg); d.setDate(d.getDate() - (r.days + 1)); return 'last dose ' + f(d) + ' (' + t + ')'; }
+    let t = plan[r.key];
+    if (/^(apixaban|dabigatran)$/.test(r.key)) t += ' (bleed risk ' + bleed + ', CrCl ' + (crclGroup === '30to49' ? '30–50' : '>50') + ')';
+    return t;
+  };
+  const lines = S.rows.map(r => '- ' + r.line + ': ' + say(r));
+  if (plan.enox_bridge) lines.push('- Clexane bridge: ' + plan.enox_bridge);
+  return 'PERI-OPERATIVE MEDICATION ADVICE' + (surg ? ' — surgery ' + f(surg) : '') + '\n' + lines.join('\n');
+}
+function mlCopyAdvice() {
+  const S = window.mlSheet; if (!S) return;
+  const msg = document.getElementById('ml-sheet-msg');
+  const say = (t, warn) => { msg.style.color = warn ? 'var(--amber)' : 'var(--green)'; msg.style.fontWeight = '600'; msg.textContent = t; };
+  mlSync();
+  if (!document.getElementById('surg-date').value && S.rows.some(r => r.choice === 'timed')) {
+    say('Enter the surgery date first — some medicines need a dated last dose.', true);
+    const d = document.getElementById('ml-surg-date'); if (d) d.focus();
+    return;
+  }
+  const text = mlAdviceText();
+  const todo = S.rows.filter(r => !mlRowDone(r) || r.choice === 'write' || r.choice === 'omit').length;
+  const ok = () => say('Copied.' + (todo ? ' ' + todo + ' line' + (todo === 1 ? ' is' : 's are') + ' marked for you to complete.' : ' Check it after pasting.'), todo > 0);
+  const old = () => {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); done ? ok() : say('This browser blocked copying.', true);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, old); else old();
 }
 
 function mlPrintSheet() {
