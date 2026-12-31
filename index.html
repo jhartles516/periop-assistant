@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PACE · Pre-Anaesthetic Clinic Essentials — v4.44 draft</title>
+<title>PACE · Pre-Anaesthetic Clinic Essentials — v4.45 draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -404,7 +404,7 @@
   <div class="logo">
     <div class="logo-title">PACE</div>
     <div class="logo-sub">Pre-Anaesthetic Clinic Essentials<br>Lyell McEwin Hospital · NALHN</div>
-    <span class="logo-badge">SA HEALTH</span> <span class="logo-badge" style="background:rgba(230,162,60,0.22);color:#e6a23c">V4.44 DRAFT</span>
+    <span class="logo-badge">SA HEALTH</span> <span class="logo-badge" style="background:rgba(230,162,60,0.22);color:#e6a23c">V4.45 DRAFT</span>
   </div>
   <nav id="nav">
     <div class="nav-group">
@@ -462,7 +462,7 @@
   <div class="rail-foot">
     <div class="rail-foot-txt">
       ANZCA PG07 2024 · ADS-ANZCA 2022 · ACC/AHA 2024 · ANZCA/ADS GLP-1 2025 · CHEST 2022 · ESAIC 2025 · ASRA 5th ed 2025 · CPOC/BSH anaemia 2024–25
-      <br><br><span style="color:#ec6a5e">⚠ Reference only — verify against local NALHN policy. Discuss complex cases with a senior anaesthetist.</span><br><br><span style="color:#8db8f7">v4.44 DRAFT · 31 Dec 2026<br>Runs entirely in your browser — nothing entered is stored or transmitted.</span>
+      <br><br><span style="color:#ec6a5e">⚠ Reference only — verify against local NALHN policy. Discuss complex cases with a senior anaesthetist.</span><br><br><span style="color:#8db8f7">v4.45 DRAFT · 31 Dec 2026<br>Runs entirely in your browser — nothing entered is stored or transmitted.</span>
     </div>
   </div>
 </aside>
@@ -2823,7 +2823,7 @@
 
   </div>
 <footer style="margin:28px 0 12px;padding:14px 4px 0;border-top:1px solid var(--border2);font-size:11.5px;color:var(--text3);line-height:1.7">
-  <strong>PACE: Pre-Anaesthetic Clinic Essentials — v4.44 (draft)</strong> · Last updated 31 December 2026 · Maintained by Dr James Hartley, Department of Anaesthesia &amp; Perioperative Medicine, LMH<br>
+  <strong>PACE: Pre-Anaesthetic Clinic Essentials — v4.45 (draft)</strong> · Last updated 31 December 2026 · Maintained by Dr James Hartley, Department of Anaesthesia &amp; Perioperative Medicine, LMH<br>
   Decision-support draft collating existing published guidance — source guidelines and their dates are cited on each page. Not a substitute for clinical judgement, local policy or the product information; verify doses independently before prescribing. Complex or uncertain cases should be discussed with a senior anaesthetist. Developed with AI assistance; all clinical content requires consultant verification against primary sources. <strong>Not yet endorsed by NALHN — pending departmental sign-off.</strong>
 </footer>
 </main>
@@ -4912,8 +4912,11 @@ function tradeOpenCard(generic) {
 function tradeList(lines, out) {
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   let miss = [], body = '';
+  const gl = [];                                             // the same list in generic names, for copying
   lines.forEach(line => {
     const hits = mlResolve(mlCleanLine(line)), e = hits.entry;
+    const approx = hits.entryFuzzy || hits.some(h => h.fuzzy);
+    gl.push(!hits.length && !e ? line + ' [not recognised — check]' : approx ? line + ' [check spelling]' : mlMaybeCombo(line, e) ? line + ' [combination? check ingredients]' : mlGenericLine(line, e));
     if (!hits.length && !e) { miss.push(line); return; }
     const gen = e ? e.g : hits.map(h => h.term).filter((t, i, a) => a.indexOf(t) === i).join(' + ');
     const warn = hits.some(h => h.fuzzy) || hits.entryFuzzy ? 'Approximate match — confirm the spelling.' : (hits.some(h => h.ambig) ? 'More than one card matches — the indication decides.' : '');
@@ -4927,8 +4930,21 @@ function tradeList(lines, out) {
   });
   out.innerHTML = '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span class="sublabel" style="margin:0">' + lines.length + ' line' + (lines.length === 1 ? '' : 's') + ' · ' + miss.length + ' not recognised</span>'
     + '<button onclick="tradeToChecker()" style="font-size:12.5px;font-weight:600;padding:7px 14px;border:1px solid var(--border2);border-radius:6px;background:var(--bg3);color:var(--text);cursor:pointer;font-family:inherit">Open this list in Hold / Continue →</button></div>'
+    + '<div class="card" style="margin-bottom:12px"><div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px">Generic names <button onclick="tradeCopyGeneric(this)" style="font-size:12.5px;font-weight:600;padding:6px 14px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap">Copy list</button></div>'
+    + '<div id="trade-generic" style="white-space:pre-wrap;font-size:13px;line-height:1.7;user-select:text">' + mlEsc(gl.join('\n')) + '</div></div>'
     + (miss.length ? '<div class="alert alert-red" style="margin-bottom:12px"><strong>Not recognised — check these yourself (' + miss.length + ')</strong><ul class="blist" style="margin-top:6px">' + miss.map(l => '<li>' + mlEsc(l) + '</li>').join('') + '</ul></div>' : '') + body;
   bindJumps(); out.querySelectorAll('[data-jump]').forEach(el => { if (!el._jb) { el._jb = true; el.addEventListener('click', () => go(el.dataset.jump)); } });
+}
+function tradeCopyGeneric(btn) {
+  const el = document.getElementById('trade-generic'), text = el.textContent;
+  const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = 'Copy list'; }, 1800); };
+  const old = () => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    done(ok ? 'Copied ✓' : 'Press Ctrl+C');                  // list stays selected
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done('Copied ✓'), old); else old();
 }
 function tradeToChecker() {
   document.getElementById('ml-input').value = document.getElementById('trade-search').value;
@@ -5588,7 +5604,7 @@ function bindJumps(){ document.querySelectorAll('[data-jump]').forEach(el => { i
    by this file itself.
    >>> CHECK THIS ADDRESS IS CORRECT BEFORE RELEASE <<< */
 const REPORT_EMAIL   = 'james.hartley@sa.gov.au';
-const REPORT_VERSION = 'v4.44 draft';
+const REPORT_VERSION = 'v4.45 draft';
 
 (function () {
   const fab     = document.getElementById('report-fab');
