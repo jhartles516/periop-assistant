@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PACE · Pre-Anaesthetic Clinic Essentials — v4.39 draft</title>
+<title>PACE · Pre-Anaesthetic Clinic Essentials — v4.41 draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -240,7 +240,7 @@
   .ctw-opt { display:block; width:100%; text-align:left; background: var(--bg3); border:1px solid var(--border2); border-radius: var(--radius); padding:10px 13px; font-size:13px; color:var(--text); cursor:pointer; margin-bottom:7px; font-family:inherit; line-height:1.35; }
   .ctw-opt:hover { border-color: var(--accent); }
   .ctw-opt .ctw-sub { display:block; font-size:11px; color:var(--text3); margin-top:3px; }
-  .ctw-cond { border-top:1px solid var(--border); padding:7px 0; font-size:13px; }
+  .ctw-cond { background:var(--bg2); border-left:3px solid var(--amber); padding:8px 14px; margin-bottom:6px; font-size:13px; }
   .ctw-cond b { color:var(--text); font-weight:600; }
   .ctw-cond ul { margin:3px 0 0; padding-left:18px; list-style:disc; }
   .ctw-cond ul.two { columns:2; column-gap:24px; }
@@ -254,7 +254,7 @@
   @media (max-width:600px) { .ctw-cond ul.two { columns:1; } .anz-row { grid-template-columns:20px minmax(0,1fr); } .anz-row > :nth-child(3) { grid-column:2; } }
   .ctw-restart { background:transparent; border:1px solid var(--border2); border-radius: var(--radius); padding:6px 12px; font-size:12px; color:var(--text3); cursor:pointer; font-family:inherit; }
   .ctw-step { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
-  .ctw-qt { font-size:14px; font-weight:600; margin-bottom:4px; }
+  .ctw-qt { font-size:17px; font-weight:700; line-height:1.35; margin-bottom:8px; }
   .ctw-qs { font-size:12px; color:var(--text2); margin-bottom:10px; }
   .ctw-trail-item { font-size:12px; color:var(--text3); padding:5px 0; border-bottom:1px solid var(--border); }
   .ctw-trail-item b { color:var(--text2); font-weight:600; }
@@ -404,7 +404,7 @@
   <div class="logo">
     <div class="logo-title">PACE</div>
     <div class="logo-sub">Pre-Anaesthetic Clinic Essentials<br>Lyell McEwin Hospital · NALHN</div>
-    <span class="logo-badge">SA HEALTH</span> <span class="logo-badge" style="background:rgba(230,162,60,0.22);color:#e6a23c">V4.39 DRAFT</span>
+    <span class="logo-badge">SA HEALTH</span> <span class="logo-badge" style="background:rgba(230,162,60,0.22);color:#e6a23c">V4.41 DRAFT</span>
   </div>
   <nav id="nav">
     <div class="nav-group">
@@ -462,7 +462,7 @@
   <div class="rail-foot">
     <div class="rail-foot-txt">
       ANZCA PG07 2024 · ADS-ANZCA 2022 · ACC/AHA 2024 · ANZCA/ADS GLP-1 2025 · CHEST 2022 · ESAIC 2025 · ASRA 5th ed 2025 · CPOC/BSH anaemia 2024–25
-      <br><br><span style="color:#ec6a5e">⚠ Reference only — verify against local NALHN policy. Discuss complex cases with a senior anaesthetist.</span><br><br><span style="color:#8db8f7">v4.39 DRAFT · 29 Dec 2026<br>Runs entirely in your browser — nothing entered is stored or transmitted.</span>
+      <br><br><span style="color:#ec6a5e">⚠ Reference only — verify against local NALHN policy. Discuss complex cases with a senior anaesthetist.</span><br><br><span style="color:#8db8f7">v4.41 DRAFT · 31 Dec 2026<br>Runs entirely in your browser — nothing entered is stored or transmitted.</span>
     </div>
   </div>
 </aside>
@@ -622,7 +622,7 @@
           <div class="table-wrap"><table><thead><tr><th>Score</th><th>Risk category</th><th>What it means for the plan</th></tr></thead><tbody>
             <tr><td><span class="pill pill-green">0</span></td><td>Low</td><td>Proceed; no cardiac testing</td></tr>
             <tr><td><span class="pill pill-green">1</span></td><td>Low by RCRI — check the calculated risk</td><td>Elevated if any calculator gives MACE ≥1%; otherwise proceed</td></tr>
-            <tr><td><span class="pill pill-amber">2</span></td><td>Elevated</td><td>Assess functional capacity (DASI); biomarkers if poor or unknown</td></tr>
+            <tr><td><span class="pill pill-amber">2</span></td><td>Elevated</td><td>Assess functional capacity (<span style="cursor:pointer;color:var(--accent);text-decoration:underline" data-jump="dasi">DASI</span>); biomarkers if poor or unknown</td></tr>
             <tr><td><span class="pill pill-red">≥3</span></td><td>Elevated — highest band</td><td>As for 2, plus post-operative troponin surveillance; cardiology input if the plan may change</td></tr>
           </tbody></table></div>
           <div class="sublabel" style="margin-top:6px">ACC/AHA: elevated risk = RCRI above 1, or MACE ≥1% on any validated calculator. Event rates differ by cohort — Lee's 1999 validation cohort gave 0.4 / 0.9 / 6.6 / 11% for 0 / 1 / 2 / ≥3 points; contemporary cohorts run higher.</div>
@@ -789,7 +789,7 @@
   <div id="page-cardiac" class="page">
     <div class="page-title">Cardiac disease — perioperative management</div>
     <div class="page-sub">ACC/AHA 2024 Perioperative Cardiovascular Management for Noncardiac Surgery — Circulation 2024;150:e351–e442 · NALHN OWI02488 (mechanical valves)</div>
-    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26 · updated 24.12.26, to be re-confirmed</div>
+    <div class="verified-stamp">✓ Verified by Dr Neville Green – 15.12.26 · updated 31.12.26, to be re-confirmed</div>
     <div class="tag-strip"><span class="source-badge">ACC/AHA 2024</span><span class="source-badge">NALHN OWI02488</span></div>
     <div class="section-header">Stepwise assessment — interactive</div>
     <div class="alert alert-teal" style="margin-bottom:12px"><strong>Follows ACC/AHA 2024 Figure 1 and Table 2.</strong> Answer each question for the patient in front of you. Nothing is stored or transmitted. Endpoint colours follow the guideline's class of recommendation: <span class="pill pill-green">proceed</span> <span class="pill pill-amber">more information needed</span> <span class="pill pill-red">delay</span></div>
@@ -806,7 +806,7 @@
           <ul class="blist">
             <li><strong>Acute coronary syndrome or recent MI</strong> — unstable/severe angina, recent infarct: refer to cardiology; revascularise and defer elective surgery until cleared (Class 1). No fixed interval in ACC/AHA 2024 — the stent / DAPT window usually decides timing.</li>
             <li><strong>Decompensated HF</strong> — NYHA IV, worsening/new HF</li>
-            <li><strong>Significant arrhythmia</strong> — high-grade AV block, Mobitz II/III, symptomatic VT, uncontrolled SVT, new rapid AF, symptomatic bradycardia</li>
+            <li><strong>Significant arrhythmia</strong> — high-grade AV block, Mobitz II or complete heart block, symptomatic VT, uncontrolled SVT, new rapid AF, symptomatic bradycardia</li>
             <li><strong>Severe valvular disease</strong> — symptomatic severe AS; severe mitral stenosis (evaluate for valve intervention before elective surgery, Class 1)</li>
           </ul>
         </div>
@@ -2821,7 +2821,7 @@
 
   </div>
 <footer style="margin:28px 0 12px;padding:14px 4px 0;border-top:1px solid var(--border2);font-size:11.5px;color:var(--text3);line-height:1.7">
-  <strong>PACE: Pre-Anaesthetic Clinic Essentials — v4.39 (draft)</strong> · Last updated 29 December 2026 · Maintained by Dr James Hartley, Department of Anaesthesia &amp; Perioperative Medicine, LMH<br>
+  <strong>PACE: Pre-Anaesthetic Clinic Essentials — v4.41 (draft)</strong> · Last updated 31 December 2026 · Maintained by Dr James Hartley, Department of Anaesthesia &amp; Perioperative Medicine, LMH<br>
   Decision-support draft collating existing published guidance — source guidelines and their dates are cited on each page. Not a substitute for clinical judgement, local policy or the product information; verify doses independently before prescribing. Complex or uncertain cases should be discussed with a senior anaesthetist. Developed with AI assistance; all clinical content requires consultant verification against primary sources. <strong>Not yet endorsed by NALHN — pending departmental sign-off.</strong>
 </footer>
 </main>
@@ -2921,11 +2921,12 @@ function calcRCRI() {
   const L = [
     {l:'Low risk',p:'RCRI 0',c:'var(--green)',t:'Proceed. No further cardiac testing.'},
     {l:'Low by RCRI',p:'RCRI 1',c:'var(--green)',t:'Elevated only if a validated calculator gives MACE ≥1%. Otherwise proceed; continue beta-blockers if already taking them.'},
-    {l:'Elevated risk',p:'RCRI 2',c:'var(--amber)',t:'Assess functional capacity (DASI). Poor or unknown → BNP/NT-proBNP before elevated-risk surgery; stress testing only if it would change management.'},
-    {l:'Elevated risk — highest band',p:'RCRI ≥3',c:'var(--red)',t:'As for RCRI 2, plus post-operative troponin surveillance. Cardiology input where the plan may change. Stress testing only if it would change management.'}
+    {l:'Elevated risk',p:'RCRI 2',c:'var(--amber)',t:'Assess functional capacity (<span style="cursor:pointer;color:var(--accent);text-decoration:underline" data-jump="dasi">DASI</span>). Poor or unknown → BNP/NT-proBNP before elevated-risk surgery; stress testing only if it would change management.'},
+    {l:'Elevated risk — highest band',p:'RCRI ≥3',c:'var(--red)',t:'As for RCRI 2 (<span style="cursor:pointer;color:var(--accent);text-decoration:underline" data-jump="dasi">DASI</span>), plus post-operative troponin surveillance. Cardiology input where the plan may change. Stress testing only if it would change management.'}
   ];
   const x = n>=3?L[3]:L[n];
   document.getElementById('rcri-result').innerHTML = `<div style="font-weight:600;color:${x.c};margin-bottom:5px">${x.l} — ${x.p} (ACC/AHA 2024)</div><div style="font-size:12.5px;color:var(--text2)">${x.t}</div>`;
+  bindJumps();
 }
 
 
@@ -2951,7 +2952,7 @@ var CTW_NODES = {
     q: 'Is an acute or unstable cardiac condition present?',
     sub: '<div class="ctw-cond"><b>Acute coronary syndrome or unstable angina</b></div>'
       + '<div class="ctw-cond"><b>Decompensated heart failure</b></div>'
-      + '<div class="ctw-cond"><b>Significant arrhythmia</b><ul class="two"><li>High-grade AV block</li><li>Mobitz II/III</li><li>Symptomatic VT</li><li>Uncontrolled SVT</li><li>New rapid AF</li><li>Symptomatic bradycardia</li></ul></div>'
+      + '<div class="ctw-cond"><b>Significant arrhythmia</b><ul class="two"><li>High-grade AV block</li><li>Mobitz II or complete heart block</li><li>Symptomatic VT</li><li>Uncontrolled SVT</li><li>New rapid AF</li><li>Symptomatic bradycardia</li></ul></div>'
       + '<div class="ctw-cond"><b>Severe symptomatic valve disease</b><ul><li>Symptomatic severe aortic stenosis</li><li>Severe mitral stenosis with NYHA III–IV</li></ul></div>',
     opts: [
       { l: 'Yes — one or more present', go: 'end_unstable' },
@@ -5351,7 +5352,7 @@ function bindJumps(){ document.querySelectorAll('[data-jump]').forEach(el => { i
    by this file itself.
    >>> CHECK THIS ADDRESS IS CORRECT BEFORE RELEASE <<< */
 const REPORT_EMAIL   = 'james.hartley@sa.gov.au';
-const REPORT_VERSION = 'v4.39 draft';
+const REPORT_VERSION = 'v4.41 draft';
 
 (function () {
   const fab     = document.getElementById('report-fab');
